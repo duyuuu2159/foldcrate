@@ -1,0 +1,17 @@
+{
+  "format": "foldcrate/1",
+  "project": {
+    "title": "香橙托盘",
+    "width": 54,
+    "depth": 54,
+    "height": 34,
+    "stock": 0.4,
+    "tab": 14,
+    "lid": false,
+    "drop": 20,
+    "gap": 0.6,
+    "notch": 14,
+    "theme": "citrus",
+    "paper": "A4"
+  }
+}

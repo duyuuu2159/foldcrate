@@ -1,0 +1,17 @@
+{
+  "format": "foldcrate/1",
+  "project": {
+    "title": "Beacon card case",
+    "width": 92,
+    "depth": 56,
+    "height": 20,
+    "stock": 0.4,
+    "tab": 9,
+    "lid": true,
+    "drop": 14,
+    "gap": 0.6,
+    "notch": 12,
+    "theme": "tides",
+    "paper": "Letter"
+  }
+}

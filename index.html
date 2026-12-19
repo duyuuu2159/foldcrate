@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>FoldCrate — Paper box studio</title>
+  <link rel="stylesheet" href="src/studio.css">
+  <style id="pageSize"></style>
+</head>
+<body>
+<div id="studio">
+  <header>
+    <div class="brand" aria-label="FoldCrate">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M20 2L37 11L20 20L3 11Z" fill="#ef895a"/>
+        <path d="M3 13L19 21.5V39L3 30.5Z" fill="#d84c28"/>
+        <path d="M21 21.5L37 13V20L27 25.4V29L35 24.8V31.8L21 39Z" fill="#9c321a"/>
+        <path d="M11 7L28 16L31 14.4L14 5.5Z" fill="#ffd6a8"/>
+      </svg>
+      <h1>FoldCrate</h1>
+    </div>
+    <label class="project" data-tip="Project name|方案名称">
+      <input id="title" maxlength="54" autocomplete="off" aria-label="Project name"><i data-i="edit"></i>
+    </label>
+    <div class="actions">
+      <button id="undo" class="icon" data-tip="Undo (Ctrl+Z)|撤销 (Ctrl+Z)" data-i="undo"></button>
+      <button id="redo" class="icon" data-tip="Redo (Ctrl+Shift+Z)|重做 (Ctrl+Shift+Z)" data-i="redo"></button>
+      <span class="divider"></span>
+      <button id="open" class="icon" data-tip="Open project JSON|载入方案 JSON" data-i="open"></button>
+      <input type="file" id="upload" accept=".json,application/json" hidden>
+      <button id="save" class="icon" data-tip="Save project JSON (Ctrl+S)|保存方案 JSON (Ctrl+S)" data-i="save"></button>
+      <button id="lang" data-tip="简体中文|English" class="lang"><i data-i="language"></i><span>中文</span></button>
+    </div>
+    <div class="exports">
+      <button id="svg" class="bordered"><i data-i="download"></i><span data-z="导出 SVG">Export SVG</span></button>
+      <button id="print" class="primary"><i data-i="printer"></i><span data-z="打印 / PDF">Print / PDF</span></button>
+    </div>
+  </header>
+  <main>
+    <div class="mobile-tabs segmented">
+      <button id="sizeTab" aria-pressed="true"><i data-i="sliders"></i><span data-z="尺寸与结构">Size &amp; fit</span></button>
+      <button id="artTab" aria-pressed="false"><i data-i="box"></i><span data-z="外观与纸张">Style &amp; paper</span></button>
+    </div>
+
+    <aside class="settings">
+      <div class="row heading">
+        <h2 data-z="纸盒设置">Box settings</h2>
+        <button id="reset" class="quiet"><i data-i="reset"></i><span data-z="重置">Reset</span></button>
+      </div>
+      <label class="select-wrap"><i data-i="boxes"></i>
+        <select id="preset" data-tip="Box preset|纸盒预设">
+          <option value="keepsake" data-z="纪念品盒">Keepsake box</option>
+          <option value="cards" data-z="名片盒">Card case</option>
+          <option value="trinket" data-z="首饰盒">Trinket box</option>
+          <option value="stationery" data-z="信笺盒 · 分页">Stationery · tiled</option>
+          <option value="custom" data-z="自定义" disabled>Custom</option>
+        </select>
+        <i data-i="down"></i>
+      </label>
+      <section>
+        <div class="row"><h3 data-z="内尺寸">Inside dimensions</h3><small>mm</small></div>
+        <div class="fields triple">
+          <label><span data-z="宽度">Width</span><input id="width" type="number" inputmode="decimal"></label>
+          <label><span data-z="进深">Depth</span><input id="depth" type="number" inputmode="decimal"></label>
+          <label><span data-z="高度">Height</span><input id="height" type="number" inputmode="decimal"></label>
+        </div>
+        <div class="fields">
+          <label><span data-z="纸张厚度">Stock thickness</span><input id="stock" type="number" inputmode="decimal"></label>
+          <label><span data-z="粘舌长度">Glue tab</span><input id="tab" type="number" inputmode="decimal"></label>
+        </div>
+      </section>
+      <section>
+        <div class="row"><h3><label for="lid" data-z="配套套盖">Lift-off lid</label></h3>
+          <input class="switch" type="checkbox" id="lid"></div>
+        <fieldset id="lidFields">
+          <div class="fields">
+            <label><span data-z="盖沿高度">Lid depth</span><input id="drop" type="number" inputmode="decimal"></label>
+            <label><span data-z="单边余量">Gap per side</span><input id="gap" type="number" inputmode="decimal"></label>
+          </div>
+          <label class="notch"><span><span data-z="指槽直径">Thumb notch Ø</span><small data-z="0 关闭双侧指槽">0 to remove both</small></span>
+            <input id="notch" type="number" inputmode="decimal"></label>
+        </fieldset>
+      </section>
+      <div class="note"><i data-i="info"></i>
+        <p id="tip" data-z="纸厚补偿为估值。请先用同种纸试装，再微调套盖余量。">Thickness is approximate. Test with the same stock before fine-tuning the gap.</p>
+      </div>
+      <div class="problem" id="problem" role="alert" hidden></div>
+      <button id="guide" class="guide"><i data-i="book"></i><span data-z="装配指南">Assembly guide</span><i data-i="right"></i></button>
+    </aside>
+
+    <section class="canvas" aria-label="Dieline">
+      <div class="tools row">
+        <div class="segmented">
+          <button id="trayView" aria-pressed="true" data-z="托盘">Tray</button>
+          <button id="lidView" aria-pressed="false" data-z="套盖">Lid</button>
+        </div>
+        <button id="measure" class="ghost" aria-pressed="true"><i data-i="ruler"></i><span data-z="尺寸标注">Dimensions</span></button>
+      </div>
+      <div class="workspace" id="workspace">
+        <div id="artboard" role="img"></div>
+      </div>
+      <div class="readout">
+        <span id="blank"></span><span id="spacing"></span>
+      </div>
+      <div class="status row">
+        <div class="legend">
+          <span><b></b><span data-z="裁切">Cut</span></span>
+          <span><b></b><span data-z="压痕">Score</span></span>
+          <span><b></b><span data-z="粘舌">Glue tab</span></span>
+        </div>
+        <div class="zoom">
+          <button id="less" data-i="minus" data-tip="Zoom out|缩小"></button>
+          <button id="fit" data-tip="Fit to screen|适应画布" data-z="适应">Fit</button>
+          <button id="more" data-i="plus" data-tip="Zoom in|放大"></button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="appearance">
+      <div class="row heading"><h2 data-z="成盒预览">Folded view</h2>
+        <button id="expand" class="icon" data-tip="Enlarge folded view|放大成盒预览" data-i="expand"></button>
+      </div>
+      <div id="model" role="img"></div>
+      <button id="lift" class="quiet" aria-pressed="true"><i data-i="lift"></i><span></span></button>
+      <section>
+        <div class="row"><h3 data-z="外侧图案">Artwork</h3><small id="artName"></small></div>
+        <div id="swatches" class="swatches"></div>
+      </section>
+      <section>
+        <div class="row"><h3 data-z="打印纸张">Print paper</h3><small id="paperSize"></small></div>
+        <div class="segmented paper">
+          <button id="A4" aria-pressed="true">A4</button>
+          <button id="Letter" aria-pressed="false">Letter</button>
+        </div>
+        <div id="sheetCount" class="count"></div>
+      </section>
+      <button id="sheets" class="guide"><i data-i="files"></i><span data-z="查看分页">View sheets</span><i data-i="right"></i></button>
+    </aside>
+  </main>
+</div>
+
+<dialog id="modal" aria-labelledby="dialogTitle">
+  <div class="dialog-title row">
+    <h2 id="dialogTitle"></h2>
+    <button id="close" class="icon" data-i="close" data-tip="Close|关闭"></button>
+  </div>
+  <div id="body"></div>
+</dialog>
+<div id="notice" role="status" hidden></div>
+<div id="pages"></div>
+<noscript>FoldCrate requires JavaScript. 请开启 JavaScript。</noscript>
+<script src="src/geometry.js"></script>
+<script src="src/art.js"></script>
+<script src="src/draw.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>

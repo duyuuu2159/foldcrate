@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="140.4mm" height="102.8mm" viewBox="0 0 140.4 102.8" font-family="Segoe UI, Arial, Microsoft YaHei, sans-serif"><title>Keepsake box • lid • mm</title><g transform="translate(2 2)"><g id="piece-lid">
+      <g fill="none" stroke-linejoin="round">
+        <path id="piece-lid-cut" d="M18.2 0H60.2A8 8 0 0 0 76.2 0L118.2 0L130.2 3.12L130.2 15.08L118.2 18.2H136.4V80.6L118.2 80.6L130.2 83.72L130.2 95.68L118.2 98.8H76.2A8 8 0 0 0 60.2 98.8L18.2 98.8L6.2 95.68L6.2 83.72L18.2 80.6H0V18.2L18.2 18.2L6.2 15.08L6.2 3.12L18.2 0Z" stroke="#111921" stroke-width="0.23"/>
+        <path id="piece-lid-score" d="M18.2 18.2L118.2 18.2M118.2 18.2L118.2 80.6M118.2 80.6L18.2 80.6M18.2 80.6L18.2 18.2M18.2 0L18.2 18.2M118.2 0L118.2 18.2M118.2 80.6L118.2 98.8M18.2 80.6L18.2 98.8" stroke="#173043" stroke-width="0.2" stroke-dasharray="1.55 0.93"/>
+      </g>
+    </g></g></svg>

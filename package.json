@@ -1,0 +1,15 @@
+{
+  "name": "foldcrate",
+  "version": "1.0.0",
+  "description": "Design, print and assemble a custom paper tray with a lift-off lid. Entirely offline.",
+  "license": "MIT",
+  "main": "src/geometry.js",
+  "files": ["src/", "tools/", "docs/", "examples/", "index.html", "README.zh-CN.md", "CONTRIBUTING.md"],
+  "scripts": {
+    "test": "node --test tests/geometry.test.cjs tests/print.test.cjs tests/project.test.cjs",
+    "portable": "node tools/inline.cjs",
+    "test:browser": "node tests/browser.cjs"
+  },
+  "engines": {"node": ">=20"},
+  "keywords": ["papercraft", "dieline", "box", "packaging", "template", "svg", "offline"]
+}

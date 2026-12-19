@@ -1,0 +1,17 @@
+{
+  "format": "foldcrate/1",
+  "project": {
+    "title": "Stationery",
+    "width": 224,
+    "depth": 162,
+    "height": 42,
+    "stock": 0.4,
+    "tab": 16,
+    "lid": true,
+    "drop": 24,
+    "gap": 0.6,
+    "notch": 20,
+    "theme": "plain",
+    "paper": "A4"
+  }
+}
