@@ -6,6 +6,8 @@
 
 ![FoldCrate with the Alpine artwork, measured tray and raised lid](docs/desktop-en.png)
 
+**Language links.** Open `foldcrate.html?lang=zh-CN` or append `?lang=en` to the editor URL to choose the initial UI language. Without a recognised value the usual default applies. The language switch stays available.
+
 ## Make your first box
 
 Open **[index.html](index.html)** in an extracted copy of this repository, with `src/` beside it. No server, account, package installation or network connection is needed. Choose **中文** or **EN** in the header to switch languages.

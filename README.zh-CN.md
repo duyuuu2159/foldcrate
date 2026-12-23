@@ -1,10 +1,12 @@
 # FoldCrate · 纸盒工坊
 
-[English](README.md) · [A4 试印 PDF](examples/alpine-a4.pdf) · [真尺寸 SVG](examples/alpine-keepsake.svg) · [尺寸模型](docs/geometry.md) · [MIT 许可](LICENSE)
+[English](README.md) · [A4 试印 PDF](examples/alpine-a4.pdf) · [真尺寸 SVG](examples/alpine-keepsake.svg) · [尺寸模型](docs/geometry.zh-CN.md) · [MIT 许可](LICENSE)
 
 **先量要装的东西，再画纸盒。** 输入希望保留的内部空间，FoldCrate 会生成开口托盘和可选的配套套盖。纸盒放不下一张纸时，自动按原始尺寸拆分到多张 A4 或美式 Letter 纸上，不缩小图纸。
 
 ![灯塔主题的套盖展开图，带尺寸标注、成盒预览和纸张设置](docs/desktop-zh.png)
+
+**指定启动语言。** 打印前先核对展开图的尺寸标记。发给制作方时可以约定界面语言，但尺寸和折线仍要用项目文件或图纸传递。 在浏览器地址栏给文件名加 `?lang=zh-CN`（例如 `foldcrate.html?lang=zh-CN`）或 `?lang=en`。不带参数时沿用原来的选择方式，打开后仍可切换。
 
 ## 做第一个盒子
 
@@ -43,7 +45,7 @@
 
 ## 构建与验证
 
-在源码目录使用 Node.js 20+。单元测试和打包不需要安装依赖。
+在源码目录使用 Node.js 20+。单元测试和打包不需要安装依赖。GitHub Actions 会在 Ubuntu 与 Windows 上，使用 Node 20、22、24 运行测试并验证单文件构建；CI 输出到独立文件名，尊重构建器的防覆盖保护。
 
 ```sh
 npm test
