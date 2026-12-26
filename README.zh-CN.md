@@ -1,3 +1,5 @@
+> **维护地址已变更。** [查看新版源码和文档](https://github.com/duyuuu2159/duyu-offline/blob/main/apps/foldcrate/README.zh-CN.md) · 本仓库保留原有版本与提交记录。
+
 # FoldCrate · 纸盒工坊
 
 [English](README.md) · [A4 试印 PDF](examples/alpine-a4.pdf) · [真尺寸 SVG](examples/alpine-keepsake.svg) · [尺寸模型](docs/geometry.zh-CN.md) · [MIT 许可](LICENSE)

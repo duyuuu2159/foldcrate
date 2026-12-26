@@ -1,3 +1,5 @@
+> **Development has moved.** [Open the maintained project](https://github.com/duyuuu2159/duyu-offline/tree/main/apps/foldcrate). This repository preserves the original versions and history.
+
 # FoldCrate
 
 [简体中文](README.zh-CN.md) · [Print the A4 sample](examples/alpine-a4.pdf) · [Open the SVG](examples/alpine-keepsake.svg) · [How the dimensions work](docs/geometry.md) · [MIT](LICENSE)
